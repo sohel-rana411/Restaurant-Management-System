@@ -26,8 +26,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.ngrok-free.dev', '.ngrok-free.app']
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -168,7 +167,7 @@ FRONTEND_URL = os.getenv(
 
 SSLCOMMERZ_STORE_ID = os.getenv("SSLCOMMERZ_STORE_ID")
 SSLCOMMERZ_STORE_PASSWORD = os.getenv("SSLCOMMERZ_STORE_PASSWORD")
-SSLCOMMERZ_IS_SANDBOX = os.getenv("SSLCOMMERZ_IS_SANDBOX", "True") == "True"
+SSLCOMMERZ_IS_SANDBOX = os.getenv("SSLCOMMERZ_IS_SANDBOX", "True")
 
 if SSLCOMMERZ_IS_SANDBOX:
     SSLCOMMERZ_BASE_URL = "https://sandbox.sslcommerz.com"
