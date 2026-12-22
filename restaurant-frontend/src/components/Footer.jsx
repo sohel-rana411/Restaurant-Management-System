@@ -11,7 +11,7 @@ export default function Footer({ compact = false }) {
   if (compact) {
     return (
       <footer className="footer-compact">
-        <span>© {year} {BRAND.name} · Back-office</span>
+        <span style={{ color: 'white' }}>© {year} {BRAND.name} · Back-office</span>
         <span>Secure online payments</span>
       </footer>
     );
@@ -62,7 +62,7 @@ export default function Footer({ compact = false }) {
       </div>
 
       <div className="container footer-bottom">
-        <span>© {year} {BRAND.name}. All rights reserved.</span>
+        <span style={{color:'white'}}>© {year} {BRAND.name}. All rights reserved.</span>
         <span className="footer-pay">
           <Icon name="lock" size={14} />
           Secure online payments
