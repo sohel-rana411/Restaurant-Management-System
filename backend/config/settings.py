@@ -27,7 +27,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['my-swadghar.onrender.com']
 
 
 # Application definition
@@ -174,7 +174,10 @@ REST_FRAMEWORK = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "https://swadghars.vercel.app",
+    "https://my-swadghar.vercel.app",
+]
+CSRF_TRUSTED_ORIGINS = [
+    'https://my-swadghar.vercel.app,https://my-swadghar.onrender.com'
 ]
 
 FRONTEND_URL = os.getenv(
