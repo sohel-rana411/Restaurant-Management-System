@@ -6,7 +6,7 @@ import { localMedia } from './vite-media.js';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
-  const backend = env.API_PROXY_TARGET || 'http://127.0.0.1:8000';
+  const backend = env.API_PROXY_TARGET || 'https://restaurant-management-system-1-z6t0.onrender.com';
 
   return {
     plugins: [
