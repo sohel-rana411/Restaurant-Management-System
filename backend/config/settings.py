@@ -155,7 +155,7 @@ REST_FRAMEWORK = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-    "https://swadghar.vercel.app",
+    "https://swadghars.vercel.app",
 ]
 
 FRONTEND_URL = os.getenv(
