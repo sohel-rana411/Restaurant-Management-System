@@ -16,7 +16,6 @@ export default defineConfig(({ mode }) => {
 
     server: {
       host: true,
-      allowedHosts: ['tweed-excusable-happier.ngrok-free.dev'],
 
       proxy: {
         '/api': {
