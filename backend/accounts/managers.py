@@ -22,18 +22,18 @@ class UserManager(BaseUserManager):
         return user
 
     
-    def create_superuser(self, email, password=None, **extra_fields):
+def create_superuser(self, email, password=None, **extra_fields):
 
-        extra_fields['role'] = 'ADMIN'
-        extra_fields['is_staff'] = True
-        extra_fields['is_superuser'] = True
-        extra_fields['is_active'] = True
+    extra_fields['role'] = 'ADMIN'
+    extra_fields['is_staff'] = True
+    extra_fields['is_superuser'] = True
+    extra_fields['is_active'] = True
 
-        if not password:
-            raise ValueError("Superuser password is required")
+    if not password:
+        raise ValueError("Superuser password is required")
 
-        return self.create_user(
-            email,
-            password,
-            **extra_fields
-        )
+    return self.create_user(
+        email,
+        password,
+        **extra_fields
+    )
