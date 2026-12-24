@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { api, getImageUrl, mediaUrl } from '../../lib/api';
+import { api, mediaUrl } from '../../lib/api';
 import { money } from '../../lib/format';
 import { Alert, EmptyState, Field, Modal, Spinner } from '../../components/ui';
 import Icon from '../../components/Icon';
@@ -148,10 +148,7 @@ export default function MenuAdminPage() {
                         <div className="thumb">
                           <Icon name="utensils" size={20} />
                           {image && (
-                            <img
-                              src={getImageUrl(foods.image)}
-                              alt={foods.name}
-                            />
+                            <img src={image} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                           )}
                         </div>
                         <strong>{f.name}</strong>
