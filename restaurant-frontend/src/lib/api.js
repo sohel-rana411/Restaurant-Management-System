@@ -185,6 +185,9 @@ export const api = {
 // Keep only the "/media/..." part so the browser loads photos through the dev server.
 export function mediaUrl(url) {
   if (!url) return null;
-  const index = url.indexOf('/media/');
-  return index === -1 ? url : url.slice(index);
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  const base = (MEDIA_URL || '').replace(/\/+$/, '');
+  return `${base}${url.startsWith('/') ? '' : '/'}${url}`;
 }
