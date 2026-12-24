@@ -14,13 +14,13 @@ export default function FoodCard({ food, adding = false, onAdd }) {
         <div className="food-placeholder" aria-hidden="true">
           <Icon name="utensils" size={34} strokeWidth={1.6} />
         </div>
-        {food.images?.length > 0 && (
+        {image && (
           <img
-            src={food.images[0].image}
-            alt={food.name}
+            src={image}
+            alt=""
             loading="lazy"
             onError={(e) => {
-              console.log("Image loading failed:", e.currentTarget.src);
+              e.currentTarget.style.display = 'none';
             }}
           />
         )}
