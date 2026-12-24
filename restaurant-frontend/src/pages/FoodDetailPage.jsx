@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api, getImageUrl, mediaUrl } from '../lib/api';
+import { api, mediaUrl } from '../lib/api';
 import { money } from '../lib/format';
 import { useAuth } from '../context/AuthContext';
 import useAddToCart from '../hooks/useAddToCart';
@@ -80,8 +80,11 @@ export default function FoodDetailPage() {
           </div>
           {image && (
             <img
-              src={getImageUrl(food.image)}
+              src={image}
               alt={food.name}
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
             />
           )}
         </div>

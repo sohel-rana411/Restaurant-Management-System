@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="home-hero">
         <div className="home-copy">
           <span className="eyebrow">Home-style cooking</span>
-          <h1>
+          <h1>z
             Taste of home, <em>served with love.</em>
           </h1>
           <p>{BRAND.description}</p>
