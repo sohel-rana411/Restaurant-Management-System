@@ -78,12 +78,13 @@ export default function FoodDetailPage() {
           <div className="food-placeholder" aria-hidden="true">
             <Icon name="utensils" size={64} strokeWidth={1.4} />
           </div>
-          {image && (
+          {food.images?.length > 0 && (
             <img
-              src={image}
+              src={food.images[0].image}
               alt={food.name}
+              loading="lazy"
               onError={(e) => {
-                e.currentTarget.style.display = 'none';
+                console.log("Image loading failed:", e.currentTarget.src);
               }}
             />
           )}
