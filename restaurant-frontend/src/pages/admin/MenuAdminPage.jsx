@@ -149,11 +149,13 @@ export default function MenuAdminPage() {
                           <Icon name="utensils" size={20} />
                           {image && (
                             <img
-                              src={image}
-                              alt={f.name}
-                              loading="lazy"
+                              src={
+                                image.startsWith("http")
+                                  ? image
+                                  : `${import.meta.env.VITE_MEDIA_URL}${image}`
+                              }
+                              alt="Food"
                               onError={(e) => {
-                                console.log("Image failed:", e.currentTarget.src);
                                 e.currentTarget.style.display = 'none';
                               }}
                             />
