@@ -16,12 +16,8 @@ export default function FoodCard({ food, adding = false, onAdd }) {
         </div>
         {image && (
           <img
-            src={image}
-            alt=""
-            loading="lazy"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-            }}
+            src={getImageUrl(food.image)}
+            alt={food.name}
           />
         )}
         {!available && <span className="sold-out">Sold out</span>}

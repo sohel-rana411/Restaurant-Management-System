@@ -1,9 +1,19 @@
 // Central API layer: attaches the JWT, refreshes expired access tokens and turns
 // Django/DRF errors into readable messages.
-const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
-
+export const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+export const MEDIA_URL = import.meta.env.VITE_MEDIA_URL;
 const ACCESS_KEY = 'rs_access';
 const REFRESH_KEY = 'rs_refresh';
+
+export const getImageUrl = (image) => {
+  if (!image) return "/placeholder.png";
+
+  if (image.startsWith("http")) {
+    return image;
+  }
+
+  return `${MEDIA_URL}${image}`;
+};
 
 export const tokenStore = {
   getAccess: () => localStorage.getItem(ACCESS_KEY),
@@ -40,7 +50,7 @@ export function errorMessage(data, fallback) {
   return field === 'non_field_errors' ? text : `${field}: ${text}`;
 }
 
-let onSessionExpired = () => {};
+let onSessionExpired = () => { };
 export function setSessionExpiredHandler(fn) {
   onSessionExpired = fn;
 }
