@@ -1,6 +1,6 @@
 // Central API layer: attaches the JWT, refreshes expired access tokens and turns
 // Django/DRF errors into readable messages.
-const BASE_URL = (import.meta.env.API_URL || '/api').replace(/\/+$/, '');
+const BASE_URL = (import.meta.env.API_URL).replace(/\/+$/, '');
 
 const ACCESS_KEY = 'rs_access';
 const REFRESH_KEY = 'rs_refresh';
