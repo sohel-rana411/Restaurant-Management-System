@@ -16,8 +16,12 @@ export default function FoodCard({ food, adding = false, onAdd }) {
         </div>
         {image && (
           <img
-            src={image}
-            alt=""
+            src={
+              image.startsWith("http")
+                ? image
+                : `${import.meta.env.VITE_MEDIA_URL}${image}`
+            }
+            alt="Food"
             loading="lazy"
             onError={(e) => {
               e.currentTarget.style.display = 'none';

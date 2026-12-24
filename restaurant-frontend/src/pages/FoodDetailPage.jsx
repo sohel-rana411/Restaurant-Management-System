@@ -80,8 +80,13 @@ export default function FoodDetailPage() {
           </div>
           {image && (
             <img
-              src={image}
-              alt={food.name}
+              src={
+                image.startsWith("http")
+                  ? image
+                  : `${import.meta.env.VITE_MEDIA_URL}${image}`
+              }
+              alt="Food"
+              loading="lazy"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}

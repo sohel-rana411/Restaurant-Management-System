@@ -148,7 +148,17 @@ export default function MenuAdminPage() {
                         <div className="thumb">
                           <Icon name="utensils" size={20} />
                           {image && (
-                            <img src={image} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                            <img
+                              src={
+                                image.startsWith("http")
+                                  ? image
+                                  : `${import.meta.env.VITE_MEDIA_URL}${image}`
+                              }
+                              alt="Food"
+                              onError={(e) => {
+                                e.currentTarget.style.display = 'none';
+                              }}
+                            />
                           )}
                         </div>
                         <strong>{f.name}</strong>
