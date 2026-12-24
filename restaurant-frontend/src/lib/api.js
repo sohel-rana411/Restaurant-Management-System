@@ -1,19 +1,9 @@
 // Central API layer: attaches the JWT, refreshes expired access tokens and turns
 // Django/DRF errors into readable messages.
-export const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
-export const MEDIA_URL = import.meta.env.VITE_MEDIA_URL;
+const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
+
 const ACCESS_KEY = 'rs_access';
 const REFRESH_KEY = 'rs_refresh';
-
-export const getImageUrl = (image) => {
-  if (!image) return "/placeholder.png";
-
-  if (image.startsWith("http")) {
-    return image;
-  }
-
-  return `${MEDIA_URL}${image}`;
-};
 
 export const tokenStore = {
   getAccess: () => localStorage.getItem(ACCESS_KEY),
@@ -50,7 +40,7 @@ export function errorMessage(data, fallback) {
   return field === 'non_field_errors' ? text : `${field}: ${text}`;
 }
 
-let onSessionExpired = () => { };
+let onSessionExpired = () => {};
 export function setSessionExpiredHandler(fn) {
   onSessionExpired = fn;
 }
@@ -185,9 +175,6 @@ export const api = {
 // Keep only the "/media/..." part so the browser loads photos through the dev server.
 export function mediaUrl(url) {
   if (!url) return null;
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url;
-  }
-  const base = (MEDIA_URL || '').replace(/\/+$/, '');
-  return `${base}${url.startsWith('/') ? '' : '/'}${url}`;
+  const index = url.indexOf('/media/');
+  return index === -1 ? url : url.slice(index);
 }

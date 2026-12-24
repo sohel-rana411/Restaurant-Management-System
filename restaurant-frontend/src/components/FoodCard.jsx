@@ -17,10 +17,9 @@ export default function FoodCard({ food, adding = false, onAdd }) {
         {image && (
           <img
             src={image}
-            alt={food.name}
+            alt=""
             loading="lazy"
             onError={(e) => {
-              console.log("Image failed:", e.currentTarget.src);
               e.currentTarget.style.display = 'none';
             }}
           />

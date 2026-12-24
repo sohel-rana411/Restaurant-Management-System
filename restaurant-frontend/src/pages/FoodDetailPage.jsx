@@ -82,9 +82,7 @@ export default function FoodDetailPage() {
             <img
               src={image}
               alt={food.name}
-              loading="lazy"
               onError={(e) => {
-                console.log("Image failed:", e.currentTarget.src);
                 e.currentTarget.style.display = 'none';
               }}
             />
