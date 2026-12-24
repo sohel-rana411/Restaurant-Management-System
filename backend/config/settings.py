@@ -52,6 +52,8 @@ INSTALLED_APPS = [
     'payments',
     'dashboard',
     'core',
+    'cloudinary_storage',
+    'cloudinary',
 ]
 
 MIDDLEWARE = [
@@ -212,3 +214,12 @@ STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "")
 # BDT equal one unit of STRIPE_CURRENCY (for example 120 when charging in USD).
 STRIPE_CURRENCY = os.getenv("STRIPE_CURRENCY", "usd").lower()
 STRIPE_BDT_PER_UNIT = os.getenv("STRIPE_BDT_PER_UNIT", "1")
+
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
