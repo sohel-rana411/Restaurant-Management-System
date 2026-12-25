@@ -44,7 +44,7 @@ export default function App() {
         </Route>
 
         {/* Backend redirects here after SSLCommerz (see payments/views.py) */}
-        <Route path="payment/success" element={<PaymentResultPage mode="success" />} />
+        <Route path="/payment/success" element={<PaymentResultPage mode="success" />} />
         <Route path="payment/failed" element={<PaymentResultPage mode="failed" />} />
 
         <Route element={<RequireAuth roles={['ADMIN', 'STAFF']} />}>
